@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shop - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="navbar">
+    <a href="/cart">🛒 Cart</a>
+    <a href="/login">🔑 Login</a>
+    <a href="/register">📝 Register</a>
+  </div>
+
+  <h1>🛍️ Shop By Category</h1>
+  <div class="categories">
+    <div class="category">
+      <img src="https://www.telegraph.co.uk/content/dam/recommended/2025/05/20/TELEMMGLPICT000425244583_17477562398800_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.jpeg?imwidth=640" alt="Smartphone">
+      <span>Smartphone</span>
+    </div>
+    <div class="category">
+      <img src="https://indian-retailer.s3.ap-south-1.amazonaws.com/s3fs-public/2024-07/grocery-list-1024x536.jpg" alt="Groceries">
+      <span>Groceries</span>
+    </div>
+    <div class="category">
+      <img src="https://media.istockphoto.com/id/1338894467/photo/man-shopping-in-the-mall.jpg?s=612x612&w=0&k=20&c=PoUwjAF182HZTi-KN1EAbuIsUkK1sKNAWIbHCuRsXv4=" alt="Fashion">
+      <span>Fashion</span>
+    </div>
+    <div class="category">
+      <img src="https://cdn.mos.cms.futurecdn.net/FUi2wwNdyFSwShZZ7LaqWf.jpg" alt="Laptops">
+      <span>Laptops</span>
+    </div>
+    <div class="category">
+      <img src="https://justintime.in/cdn/shop/files/JIT_APRIL_Mens_watches_landing_page_banner_Mobile_700x.png?v=7973844980762103267" alt="Watches">
+      <span>Watches</span>
+    </div>
+    <div class="category">
+      <img src="https://redtape.com/cdn/shop/files/RSL1017_1.jpg?v=1755859973" alt="Shoes">
+      <span>Shoes</span>
+    </div>
+  </div>
+
+  <h1>Featured Products</h1>
+  <div id="products"></div>
+
+  <script>
+    async function loadProducts() {
+      const res = await fetch("/api/products");
+      const products = await res.json();
+      document.getElementById("products").innerHTML = products.map(p => `
+        <div class="product">
+          <img src="${p.image}" width="150"><br>
+          <b>${p.name}</b><br>
+          ₹${p.price}<br>
+          <a href="/product?id=${p.id}">View Details</a>
+        </div>`).join("");
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
